@@ -1,0 +1,6 @@
+{
+  "name": "Mahavir (Rahul) & Devika — Wedding Invitation",
+  "description": "Luxury Indian wedding invitation website for Mahavir (Rahul) and Devika — 15th February 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

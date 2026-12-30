@@ -1,0 +1,129 @@
+import React, { useMemo } from 'react';
+import { motion } from 'framer-motion';
+import { COUPLE_DATA } from '../data/weddingData';
+import { FloralEmblemDivider } from './Ornaments';
+
+export const ClosingSection: React.FC = () => {
+  const hearts = useMemo(
+    () =>
+      Array.from({ length: 10 }, (_, i) => ({
+        id: i,
+        left: 6 + i * 9.5,
+        size: 11 + (i % 3) * 4,
+        delay: (i * 0.9).toFixed(1),
+        duration: (7 + (i % 4) * 1.4).toFixed(1),
+        drift: (i % 2 === 0 ? 1 : -1) * (12 + (i % 3) * 8),
+      })),
+    []
+  );
+
+  return (
+    <footer
+      id="closing"
+      className="relative bg-damask py-20 sm:py-28 px-5 text-center overflow-hidden"
+    >
+      {/* Subtle drifting maroon heart silhouettes near bottom edge */}
+      <div className="absolute inset-x-0 bottom-0 h-56 pointer-events-none overflow-hidden" aria-hidden="true">
+        {hearts.map((h) => (
+          <svg
+            key={h.id}
+            viewBox="0 0 24 24"
+            fill="#8c303e"
+            style={{
+              position: 'absolute',
+              left: `${h.left}%`,
+              bottom: '8px',
+              width: `${h.size}px`,
+              height: `${h.size}px`,
+              opacity: 0.25,
+              animation: `heartFloat ${h.duration}s ease-in-out ${h.delay}s infinite`,
+              ['--drift-x' as string]: `${h.drift}px`,
+            }}
+          >
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        ))}
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 26 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-w-2xl mx-auto flex flex-col items-center"
+      >
+        <p className="font-script-gold text-[34px] sm:text-[46px] text-[#ad7e25] leading-snug mb-5">
+          “Two souls, one heart, one beautiful journey.”
+        </p>
+
+        <span className="h-px w-40 bg-gradient-to-r from-transparent via-[#d6b272] to-transparent mb-8" />
+
+        {/* Crimson R & D Wax Seal Monogram */}
+        <motion.div
+          whileHover={{ scale: 1.06, rotate: 2 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+          className="w-[106px] h-[106px] sm:w-[120px] sm:h-[120px] mb-5"
+        >
+          <img
+            src="/assets/extracted/wax_seal_rd.png"
+            alt={`Crimson wax seal monogram ${COUPLE_DATA.monogram}`}
+            className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(92,16,28,0.28)]"
+          />
+        </motion.div>
+
+        <h2 className="font-serif-luxury text-3xl sm:text-4xl text-[#822633] font-normal tracking-[0.02em] mb-4">
+          {COUPLE_DATA.shortPair}
+        </h2>
+
+        <FloralEmblemDivider className="mb-5" />
+
+        <p className="text-sm sm:text-base text-[#8f2e3b] font-medium mb-8">
+          {COUPLE_DATA.weddingDateDisplay}
+        </p>
+
+        {/* Warm Welcome Quote & Family Contact Details */}
+        <div className="w-full max-w-lg pt-7 border-t border-[#d6b272]/45 flex flex-col items-center">
+          <p className="font-serif-luxury italic text-lg sm:text-xl text-[#8c5a2c] leading-relaxed mb-5 max-w-md">
+            “With folded hands and joyful hearts, we warmly welcome you to bless the couple and share in our happiness.”
+          </p>
+
+          <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] text-[#b4832c] uppercase mb-3">
+            Warm Regards
+          </p>
+
+          <div className="space-y-1.5 text-center">
+            <p className="font-serif-luxury text-lg sm:text-xl text-[#7c2330] font-medium leading-snug">
+              Mr. Sukhraj ji S/o Narayanlal ji Malviya Lohar
+            </p>
+            <p className="text-xs sm:text-sm text-[#7a4b49] leading-relaxed">
+              Add: Guda Mehram, Rani Station, (Pali Rajasthan)
+            </p>
+            <p className="text-xs sm:text-sm text-[#7a4b49] leading-relaxed pt-0.5 tabular-nums">
+              Mobile:{' '}
+              <a
+                href="tel:9987875225"
+                className="text-[#822633] hover:text-[#ad7e25] transition-colors underline-offset-2 hover:underline"
+              >
+                9987875225
+              </a>
+              ,{' '}
+              <a
+                href="tel:9892750680"
+                className="text-[#822633] hover:text-[#ad7e25] transition-colors underline-offset-2 hover:underline"
+              >
+                9892750680
+              </a>
+              , N.{' '}
+              <a
+                href="tel:9987025022"
+                className="text-[#822633] hover:text-[#ad7e25] transition-colors underline-offset-2 hover:underline"
+              >
+                9987025022
+              </a>
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </footer>
+  );
+};
