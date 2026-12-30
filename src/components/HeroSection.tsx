@@ -68,6 +68,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready }) => {
       <motion.img
         src="/assets/extracted/hero_bg.jpg"
         alt="Sunset lakeside mountain mandap with Mahavir (Rahul) and Devika"
+        decoding="async"
+        fetchPriority="high"
         style={{ y: bgY, scale: bgScale }}
         className="absolute inset-0 w-full h-full object-cover object-[center_72%] gpu-layer"
       />

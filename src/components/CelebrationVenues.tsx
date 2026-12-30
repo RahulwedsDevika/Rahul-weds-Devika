@@ -9,14 +9,16 @@ import {
   getGoogleMapsUrl,
 } from '../data/weddingData';
 import { GoldDivider, TornEdgeBottom, TornEdgeTop } from './Ornaments';
+import { useNearViewport } from '../hooks/useNearViewport';
 
 export const CelebrationVenues: React.FC = () => {
+  const { ref: sectionNearRef, isNear } = useNearViewport('500px 0px');
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const [selectedPin, setSelectedPin] = useState<VenuePin | null>(null);
 
   useEffect(() => {
-    if (!mapContainerRef.current || mapInstanceRef.current) return;
+    if (!isNear || !mapContainerRef.current || mapInstanceRef.current) return;
 
     const map = L.map(mapContainerRef.current, {
       center: [25.16, 73.02],
@@ -69,14 +71,18 @@ export const CelebrationVenues: React.FC = () => {
       map.remove();
       mapInstanceRef.current = null;
     };
-  }, []);
+  }, [isNear]);
 
   const pinEvents = selectedPin
     ? WEDDING_EVENTS.filter((e) => selectedPin.events.includes(e.id))
     : [];
 
   return (
-    <section id="celebration-venues" className="relative bg-crimson-paper overflow-hidden">
+    <section
+      id="celebration-venues"
+      ref={sectionNearRef}
+      className="relative bg-crimson-paper overflow-hidden"
+    >
       <TornEdgeTop fill="#fdf5f0" className="relative z-10 -mt-px" />
 
       <div className="relative z-10 max-w-[1020px] mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24">
@@ -113,6 +119,8 @@ export const CelebrationVenues: React.FC = () => {
             <img
               src="/assets/extracted/venue_mandap.jpg"
               alt="Decorated floral wedding mandap against a golden sunset sky"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
             <div

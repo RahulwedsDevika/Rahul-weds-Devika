@@ -3,8 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useRef, useState } from 'react';
-import { CelebrationVenues } from './components/CelebrationVenues';
+import { Suspense, lazy, useRef, useState } from 'react';
 import { ClosingSection } from './components/ClosingSection';
 import { EnvelopeReveal } from './components/EnvelopeReveal';
 import { FloatingPetals } from './components/FloatingPetals';
@@ -14,7 +13,18 @@ import { MusicToggle, type MusicToggleHandle } from './components/MusicToggle';
 import { PhotoMemories } from './components/PhotoMemories';
 import { RoyalScrollSection } from './components/RoyalScrollSection';
 import { SaveTheDate } from './components/SaveTheDate';
-import { WeddingFunctionsBook } from './components/WeddingFunctionsBook';
+
+// Code-split heavy below-the-fold modules (including Leaflet map JS) for faster mobile first paint
+const WeddingFunctionsBook = lazy(() =>
+  import('./components/WeddingFunctionsBook').then((m) => ({
+    default: m.WeddingFunctionsBook,
+  }))
+);
+const CelebrationVenues = lazy(() =>
+  import('./components/CelebrationVenues').then((m) => ({
+    default: m.CelebrationVenues,
+  }))
+);
 
 export default function App() {
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
@@ -54,8 +64,16 @@ export default function App() {
         <MeetTheCouple />
         <SaveTheDate />
         <PhotoMemories />
-        <WeddingFunctionsBook />
-        <CelebrationVenues />
+        <Suspense
+          fallback={<div className="min-h-[480px] bg-damask" aria-hidden="true" />}
+        >
+          <WeddingFunctionsBook />
+        </Suspense>
+        <Suspense
+          fallback={<div className="min-h-[520px] bg-crimson-paper" aria-hidden="true" />}
+        >
+          <CelebrationVenues />
+        </Suspense>
         <ClosingSection />
       </main>
     </div>

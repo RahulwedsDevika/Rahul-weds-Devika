@@ -36,11 +36,13 @@ export const SaveTheDate: React.FC = () => {
   const dragStartY = useRef<number | null>(null);
 
   useEffect(() => {
+    if (!revealed) return;
+    setCountdown(getCountdown());
     const id = window.setInterval(() => {
       setCountdown(getCountdown());
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [revealed]);
 
   const triggerReveal = () => {
     if (revealed) return;

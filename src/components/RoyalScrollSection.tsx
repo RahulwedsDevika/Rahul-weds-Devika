@@ -49,6 +49,8 @@ export const RoyalScrollSection: React.FC = () => {
           <img
             src="/assets/extracted/royal_scroll_ref.jpg"
             alt={`Royal wedding invitation scroll for ${COUPLE_DATA.groomName} and ${COUPLE_DATA.brideName}, son of ${COUPLE_DATA.groomParents}, daughter of ${COUPLE_DATA.brideParents}`}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover block select-none"
           />
         </motion.div>
@@ -58,6 +60,8 @@ export const RoyalScrollSection: React.FC = () => {
           src="/assets/extracted/scroll_roller_top.jpg"
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="absolute top-0 left-0 right-0 z-30 w-full h-auto block select-none pointer-events-none drop-shadow-[0_6px_12px_rgba(92,42,16,0.22)]"
         />
 
@@ -74,6 +78,8 @@ export const RoyalScrollSection: React.FC = () => {
           <img
             src="/assets/extracted/scroll_roller_bottom.jpg"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto block drop-shadow-[0_10px_20px_rgba(74,30,12,0.28)]"
           />
         </motion.div>

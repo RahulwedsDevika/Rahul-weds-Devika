@@ -1,7 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MEMORY_PHOTOS } from '../data/weddingData';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { GoldDivider } from './Ornaments';
 
 const FairyStringWire: React.FC<{ angleDeg: number; className?: string }> = ({
@@ -46,11 +47,35 @@ const FairyStringWire: React.FC<{ angleDeg: number; className?: string }> = ({
  */
 export const PhotoMemories: React.FC = () => {
   const trackRef = useRef<HTMLDivElement>(null);
+  const { ref: nearRef, isNear } = useNearViewport('900px 0px');
   const [activeIndex, setActiveIndex] = useState(0);
   const [manualOverride, setManualOverride] = useState(false);
+  const [loadedMap, setLoadedMap] = useState<Record<string, boolean>>({});
+  const [maxUnlocked, setMaxUnlocked] = useState(-1);
   const dragStartX = useRef<number | null>(null);
   const [dragX, setDragX] = useState(0);
   const total = MEMORY_PHOTOS.length;
+
+  // Start with photo 01 as soon as section approaches viewport; queue subsequent
+  // high-resolution originals sequentially so phones never stall downloading all 43MB at once.
+  useEffect(() => {
+    if (isNear) {
+      setMaxUnlocked((prev) => Math.max(prev, 0));
+    }
+  }, [isNear]);
+
+  useEffect(() => {
+    if (isNear) {
+      setMaxUnlocked((prev) => Math.max(prev, activeIndex));
+    }
+  }, [isNear, activeIndex]);
+
+  const handlePhotoLoaded = (id: string, idx: number) => {
+    setLoadedMap((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+    if (idx + 1 < total) {
+      setMaxUnlocked((prev) => Math.max(prev, idx + 1));
+    }
+  };
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -66,7 +91,9 @@ export const PhotoMemories: React.FC = () => {
 
   const goTo = (next: number) => {
     setManualOverride(true);
-    setActiveIndex(((next % total) + total) % total);
+    const wrapped = ((next % total) + total) % total;
+    setActiveIndex(wrapped);
+    setMaxUnlocked((prev) => Math.max(prev, wrapped));
   };
 
   const nextPhoto = () => goTo(activeIndex + 1);
@@ -95,7 +122,10 @@ export const PhotoMemories: React.FC = () => {
   return (
     <section
       id="photo-memories"
-      ref={trackRef}
+      ref={(node) => {
+        trackRef.current = node as HTMLDivElement | null;
+        nearRef.current = node as HTMLDivElement | null;
+      }}
       className="relative bg-damask py-20 sm:py-28 lg:min-h-[155vh] overflow-clip"
     >
       <div className="lg:sticky lg:top-8 flex flex-col justify-center">
@@ -190,16 +220,24 @@ export const PhotoMemories: React.FC = () => {
                   }`}
                   style={{ zIndex, pointerEvents: isFront ? 'auto' : 'none' }}
                 >
-                  <div className="w-full h-full rounded-[12px] overflow-hidden bg-[#f2e8df]">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      draggable={false}
-                      loading="eager"
-                      decoding="sync"
-                      fetchPriority={isFront ? 'high' : 'auto'}
-                      className={`w-full h-full object-cover ${photo.objectPosition} pointer-events-none select-none`}
-                    />
+                  <div className="relative w-full h-full rounded-[12px] overflow-hidden bg-gradient-to-br from-[#f4e9dd] via-[#ecddcf] to-[#e7d4c4]">
+                    {!loadedMap[photo.id] && (
+                      <div className="absolute inset-0 animate-pulse bg-gradient-to-tr from-[#ecddcf] via-[#faf3eb] to-[#ecddcf]" />
+                    )}
+                    {(idx <= maxUnlocked || idx === activeIndex) && (
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        draggable={false}
+                        loading={isFront ? 'eager' : 'lazy'}
+                        decoding="async"
+                        fetchPriority={isFront ? 'high' : 'low'}
+                        onLoad={() => handlePhotoLoaded(photo.id, idx)}
+                        className={`w-full h-full object-cover ${photo.objectPosition} pointer-events-none select-none transition-opacity duration-500 ${
+                          loadedMap[photo.id] ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
+                    )}
                   </div>
                 </motion.div>
               );

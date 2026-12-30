@@ -53,6 +53,8 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
         src="/assets/extracted/envelope_blur_bg.jpg"
         alt=""
         aria-hidden="true"
+        decoding="async"
+        fetchPriority="high"
         animate={{
           scale: phase === 'bloom' || phase === 'done' ? 1.1 : 1.04,
           opacity: phase === 'done' ? 0 : 1,
@@ -122,6 +124,8 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
           src="/assets/extracted/envelope_card_base.jpg"
           alt="Embossed ivory wedding envelope with Shubh Vivah calligraphy"
           draggable={false}
+          decoding="async"
+          fetchPriority="high"
           animate={{
             opacity: phase === 'bloom' ? 0.38 : 1,
           }}
@@ -172,6 +176,8 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
               alt=""
               aria-hidden="true"
               draggable={false}
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-cover pointer-events-none"
               style={{ clipPath: UPPER_FLAP_CLIP }}
             />
@@ -209,6 +215,8 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
                 src="/assets/extracted/ganesh_seal_clean.png"
                 alt="Burgundy wax seal embossed with Lord Ganesha"
                 draggable={false}
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-full object-contain pointer-events-none select-none"
                 style={{
                   filter:

@@ -143,6 +143,7 @@ export const MusicToggle = forwardRef<MusicToggleHandle>(function MusicToggle(_,
   };
 
   const playFromCurrentOrStart = () => {
+    ensurePlayerInit();
     const player = playerRef.current;
     if (!player || !isReadyRef.current) {
       pendingPlayRef.current = true;
@@ -178,20 +179,15 @@ export const MusicToggle = forwardRef<MusicToggleHandle>(function MusicToggle(_,
     });
   };
 
-  useImperativeHandle(ref, () => ({
-    start: () => {
-      if (!hasStartedOnceRef.current || !playing) {
-        playFromCurrentOrStart();
-      }
-    },
-  }));
+  const initStartedRef = useRef(false);
 
-  useEffect(() => {
-    let cancelled = false;
+  const ensurePlayerInit = () => {
+    if (initStartedRef.current || !containerRef.current) return;
+    initStartedRef.current = true;
 
     void loadYouTubeApi()
       .then((YT) => {
-        if (cancelled || !containerRef.current) return;
+        if (!containerRef.current || playerRef.current) return;
         const mountEl = document.createElement('div');
         containerRef.current.appendChild(mountEl);
 
@@ -213,7 +209,6 @@ export const MusicToggle = forwardRef<MusicToggleHandle>(function MusicToggle(_,
           },
           events: {
             onReady: (event) => {
-              if (cancelled) return;
               isReadyRef.current = true;
               try {
                 event.target.setVolume(0);
@@ -226,7 +221,6 @@ export const MusicToggle = forwardRef<MusicToggleHandle>(function MusicToggle(_,
               }
             },
             onStateChange: (event) => {
-              if (cancelled) return;
               if (event.data === YT.PlayerState.ENDED) {
                 try {
                   event.target.seekTo(START_SECONDS, true);
@@ -241,7 +235,6 @@ export const MusicToggle = forwardRef<MusicToggleHandle>(function MusicToggle(_,
               }
             },
             onError: () => {
-              if (cancelled) return;
               setUnavailable(true);
               setPlaying(false);
             },
@@ -249,13 +242,43 @@ export const MusicToggle = forwardRef<MusicToggleHandle>(function MusicToggle(_,
         });
       })
       .catch(() => {
-        if (!cancelled) setUnavailable(true);
+        setUnavailable(true);
       });
+  };
+
+  useImperativeHandle(ref, () => ({
+    start: () => {
+      ensurePlayerInit();
+      if (!hasStartedOnceRef.current || !playing) {
+        playFromCurrentOrStart();
+      }
+    },
+  }));
+
+  useEffect(() => {
+    let timerId: number | undefined;
+    let idleId: number | undefined;
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === 'function') {
+      idleId = win.requestIdleCallback(() => ensurePlayerInit(), { timeout: 1400 });
+    } else {
+      timerId = window.setTimeout(() => ensurePlayerInit(), 700);
+    }
 
     return () => {
-      cancelled = true;
+      if (idleId !== undefined && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId);
+      }
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+      }
       clearFade();
       isReadyRef.current = false;
+      initStartedRef.current = false;
       try {
         playerRef.current?.destroy();
       } catch {

@@ -1,14 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { COUPLE_DATA } from '../data/weddingData';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { GoldDivider, SubtleLotusIcon } from './Ornaments';
 
 const easeSilky: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const MeetTheCouple: React.FC = () => {
+  const { ref: sectionNearRef, isNear } = useNearViewport('700px 0px');
+  const [groomLoaded, setGroomLoaded] = useState(false);
+  const [brideLoaded, setBrideLoaded] = useState(false);
+
   return (
     <section
       id="meet-the-couple"
+      ref={sectionNearRef}
       className="relative bg-damask py-20 sm:py-28 px-4 sm:px-6 overflow-hidden"
     >
       <div className="relative max-w-[1040px] mx-auto px-4 sm:px-14 py-12 sm:py-16">
@@ -25,6 +31,8 @@ export const MeetTheCouple: React.FC = () => {
             <img
               src="/assets/extracted/floral_tl.jpg"
               alt=""
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto mix-blend-multiply"
             />
           </div>
@@ -42,6 +50,8 @@ export const MeetTheCouple: React.FC = () => {
             <img
               src="/assets/extracted/floral_tr.jpg"
               alt=""
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto mix-blend-multiply"
             />
           </div>
@@ -51,6 +61,8 @@ export const MeetTheCouple: React.FC = () => {
           src="/assets/extracted/floral_bl.jpg"
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           initial={{ opacity: 0, x: -18, y: 18 }}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -61,6 +73,8 @@ export const MeetTheCouple: React.FC = () => {
           src="/assets/extracted/floral_br.jpg"
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           initial={{ opacity: 0, x: 18, y: 18 }}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -103,27 +117,36 @@ export const MeetTheCouple: React.FC = () => {
               transition={{ type: 'spring', stiffness: 220, damping: 22 }}
               className="relative w-[268px] sm:w-[308px] lg:w-[330px] aspect-square mb-5"
             >
-              {/* Untouched full-resolution original photo — zero compression, zero dimming */}
+              {/* Untouched full-resolution original photo — zero compression, deferred until near viewport */}
               <div
-                className="absolute rounded-full overflow-hidden -translate-x-1/2 -translate-y-1/2 bg-[#e8d9cb]"
+                className="absolute rounded-full overflow-hidden -translate-x-1/2 -translate-y-1/2 bg-gradient-to-br from-[#f1e4d6] via-[#ead8c6] to-[#e4cfbc]"
                 style={{ left: '47.37%', top: '47.63%', width: '61%', height: '61%' }}
               >
-                <img
-                  src="/assets/aistudio/_BO25473__1__4f210fc8.JPG"
-                  alt={`Portrait of the groom ${COUPLE_DATA.groomName}`}
-                  draggable={false}
-                  loading="eager"
-                  decoding="sync"
-                  fetchPriority="high"
-                  className="absolute max-w-none h-auto pointer-events-none select-none"
-                  style={{ width: '136.16%', left: '-18.06%', top: '-32.64%' }}
-                />
+                {!groomLoaded && (
+                  <div className="absolute inset-0 animate-pulse bg-gradient-to-tr from-[#ead8c6] via-[#f7eee4] to-[#ead8c6]" />
+                )}
+                {isNear && (
+                  <img
+                    src="/assets/aistudio/_BO25473__1__4f210fc8.JPG"
+                    alt={`Portrait of the groom ${COUPLE_DATA.groomName}`}
+                    draggable={false}
+                    loading="lazy"
+                    decoding="async"
+                    onLoad={() => setGroomLoaded(true)}
+                    className={`absolute max-w-none h-auto pointer-events-none select-none transition-opacity duration-500 ${
+                      groomLoaded ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    style={{ width: '136.16%', left: '-18.06%', top: '-32.64%' }}
+                  />
+                )}
               </div>
               <img
                 src="/assets/extracted/medallion_frame.png"
                 alt=""
                 aria-hidden="true"
                 draggable={false}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none z-10"
               />
             </motion.div>
@@ -171,27 +194,36 @@ export const MeetTheCouple: React.FC = () => {
               transition={{ type: 'spring', stiffness: 220, damping: 22 }}
               className="relative w-[268px] sm:w-[308px] lg:w-[330px] aspect-square mb-5"
             >
-              {/* Untouched full-resolution original photo — zero compression, zero dimming */}
+              {/* Untouched full-resolution original photo — zero compression, deferred until near viewport */}
               <div
-                className="absolute rounded-full overflow-hidden -translate-x-1/2 -translate-y-1/2 bg-[#e8d9cb]"
+                className="absolute rounded-full overflow-hidden -translate-x-1/2 -translate-y-1/2 bg-gradient-to-br from-[#f1e4d6] via-[#ead8c6] to-[#e4cfbc]"
                 style={{ left: '47.37%', top: '47.63%', width: '61%', height: '61%' }}
               >
-                <img
-                  src="/assets/aistudio/_BO25645__1__f05a59c5.JPG"
-                  alt={`Portrait of the bride ${COUPLE_DATA.brideName}`}
-                  draggable={false}
-                  loading="eager"
-                  decoding="sync"
-                  fetchPriority="high"
-                  className="absolute max-w-none h-auto pointer-events-none select-none"
-                  style={{ width: '105.03%', left: '-1.49%', top: '-12.28%' }}
-                />
+                {!brideLoaded && (
+                  <div className="absolute inset-0 animate-pulse bg-gradient-to-tr from-[#ead8c6] via-[#f7eee4] to-[#ead8c6]" />
+                )}
+                {isNear && (
+                  <img
+                    src="/assets/aistudio/_BO25645__1__f05a59c5.JPG"
+                    alt={`Portrait of the bride ${COUPLE_DATA.brideName}`}
+                    draggable={false}
+                    loading="lazy"
+                    decoding="async"
+                    onLoad={() => setBrideLoaded(true)}
+                    className={`absolute max-w-none h-auto pointer-events-none select-none transition-opacity duration-500 ${
+                      brideLoaded ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    style={{ width: '105.03%', left: '-1.49%', top: '-12.28%' }}
+                  />
+                )}
               </div>
               <img
                 src="/assets/extracted/medallion_frame.png"
                 alt=""
                 aria-hidden="true"
                 draggable={false}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none z-10"
               />
             </motion.div>

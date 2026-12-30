@@ -47,6 +47,8 @@ const EventLeftPage: React.FC<{
         <img
           src={event.image}
           alt={`${event.title} celebration illustration`}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover rounded-[12px]"
         />
       </div>
@@ -233,6 +235,8 @@ export const WeddingFunctionsBook: React.FC = () => {
               <img
                 src="/assets/extracted/book_cover.jpg"
                 alt="Wedding Functions hardbound crimson cover showing Path muhurat, Vinayak Puja, Haldi, Preetibhoj, Bandoli, and Wedding"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div
@@ -452,6 +456,8 @@ export const WeddingFunctionsBook: React.FC = () => {
               <img
                 src="/assets/extracted/book_cover.jpg"
                 alt="Wedding Functions hardbound cover"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block"
               />
             </button>
