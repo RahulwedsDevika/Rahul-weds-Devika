@@ -20,7 +20,8 @@ export const ClosingSection: React.FC = () => {
   return (
     <footer
       id="closing"
-      className="relative bg-damask py-20 sm:py-28 px-5 text-center overflow-hidden"
+      className="relative bg-damask pt-20 sm:pt-28 px-5 text-center overflow-hidden"
+      style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom, 0px))' }}
     >
       {/* Subtle drifting maroon heart silhouettes near bottom edge */}
       <div className="absolute inset-x-0 bottom-0 h-56 pointer-events-none overflow-hidden" aria-hidden="true">

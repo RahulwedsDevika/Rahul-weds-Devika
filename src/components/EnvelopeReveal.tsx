@@ -49,19 +49,26 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
       aria-label="Wedding invitation envelope — tap the Ganesha wax seal to reveal"
     >
       {/* Full-bleed blurred embossed ivory backdrop */}
-      <motion.img
-        src="/assets/extracted/envelope_blur_bg.jpg"
-        alt=""
-        aria-hidden="true"
-        decoding="async"
-        fetchPriority="high"
+      <motion.div
         animate={{
           scale: phase === 'bloom' || phase === 'done' ? 1.1 : 1.04,
           opacity: phase === 'done' ? 0 : 1,
         }}
         transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+        className="absolute inset-0 w-full h-full"
+      >
+        <picture className="block w-full h-full">
+          <source type="image/webp" srcSet="/assets/optimized/envelope_blur_bg.webp" />
+          <img
+            src="/assets/extracted/envelope_blur_bg.jpg"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            fetchPriority="high"
+            className="w-full h-full object-cover"
+          />
+        </picture>
+      </motion.div>
       <div className="absolute inset-0 bg-[#f6efe6]/16" aria-hidden="true" />
 
       {/* Non-interactive embossed envelope shell locked to exact 502:875 artwork ratio */}
@@ -70,7 +77,7 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
           scale: phase === 'bloom' ? 1.045 : phase === 'done' ? 1.08 : 1,
         }}
         transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
-        className="relative h-[100dvh] max-h-[960px] w-auto max-w-full aspect-[502/875] shadow-[0_28px_84px_rgba(68,28,24,0.3)] overflow-hidden gpu-layer select-none"
+        className="relative h-screen-safe max-h-[960px] w-auto max-w-full aspect-[502/875] shadow-[0_28px_84px_rgba(68,28,24,0.3)] overflow-hidden gpu-layer select-none"
       >
         {/* Layer 1: Warm luminous champagne interior exposed as the V-flap lifts */}
         <div
@@ -120,19 +127,26 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
         />
 
         {/* Layer 3: Stationary Lower Envelope Pocket (seal cleanly removed, zero ghost duplicate) */}
-        <motion.img
-          src="/assets/extracted/envelope_card_base.jpg"
-          alt="Embossed ivory wedding envelope with Shubh Vivah calligraphy"
-          draggable={false}
-          decoding="async"
-          fetchPriority="high"
+        <motion.div
           animate={{
             opacity: phase === 'bloom' ? 0.38 : 1,
           }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 w-full h-full object-cover z-20 pointer-events-none"
-          style={{ clipPath: LOWER_POCKET_CLIP }}
-        />
+          className="absolute inset-0 w-full h-full z-20 pointer-events-none"
+          style={{ clipPath: LOWER_POCKET_CLIP, WebkitClipPath: LOWER_POCKET_CLIP }}
+        >
+          <picture className="block w-full h-full">
+            <source type="image/webp" srcSet="/assets/optimized/envelope_card_base.webp" />
+            <img
+              src="/assets/extracted/envelope_card_base.jpg"
+              alt="Embossed ivory wedding envelope with Shubh Vivah calligraphy"
+              draggable={false}
+              decoding="async"
+              fetchPriority="high"
+              className="w-full h-full object-cover"
+            />
+          </picture>
+        </motion.div>
 
         {/* Subtle golden spill over the lower pocket crease as the flap slides upward */}
         <motion.div
@@ -171,16 +185,19 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
             }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
           >
-            <img
-              src="/assets/extracted/envelope_card_base.jpg"
-              alt=""
-              aria-hidden="true"
-              draggable={false}
-              decoding="async"
-              fetchPriority="high"
-              className="w-full h-full object-cover pointer-events-none"
-              style={{ clipPath: UPPER_FLAP_CLIP }}
-            />
+            <picture className="block w-full h-full">
+              <source type="image/webp" srcSet="/assets/optimized/envelope_card_base.webp" />
+              <img
+                src="/assets/extracted/envelope_card_base.jpg"
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                decoding="async"
+                fetchPriority="high"
+                className="w-full h-full object-cover pointer-events-none"
+                style={{ clipPath: UPPER_FLAP_CLIP, WebkitClipPath: UPPER_FLAP_CLIP }}
+              />
+            </picture>
           </motion.div>
 
           {/* Soft golden halo tucked seamlessly behind the scalloped wax seal when idle */}

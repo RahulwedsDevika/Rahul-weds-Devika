@@ -101,7 +101,11 @@ export const PhotoMemories: React.FC = () => {
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragStartX.current = e.clientX;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore on older mobile browsers that reject capture on touch
+    }
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -126,7 +130,7 @@ export const PhotoMemories: React.FC = () => {
         trackRef.current = node as HTMLDivElement | null;
         nearRef.current = node as HTMLDivElement | null;
       }}
-      className="relative bg-damask py-20 sm:py-28 lg:min-h-[155vh] overflow-clip"
+      className="relative bg-damask py-20 sm:py-28 lg:min-h-[155vh] overflow-x-hidden lg:overflow-x-clip"
     >
       <div className="lg:sticky lg:top-8 flex flex-col justify-center">
         {/* Header */}
@@ -164,7 +168,7 @@ export const PhotoMemories: React.FC = () => {
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            className="relative mx-auto w-[292px] sm:w-[356px] h-[428px] sm:h-[522px] cursor-grab active:cursor-grabbing touch-pan-y select-none z-10"
+            className="relative mx-auto w-[min(292px,calc(100vw-2rem))] h-[min(428px,calc((100vw-2rem)*1.465))] sm:w-[356px] sm:h-[522px] cursor-grab active:cursor-grabbing touch-pan-y select-none z-10"
           >
             {MEMORY_PHOTOS.map((photo, idx) => {
               const isPast = idx < activeIndex;
@@ -225,18 +229,21 @@ export const PhotoMemories: React.FC = () => {
                       <div className="absolute inset-0 animate-pulse bg-gradient-to-tr from-[#ecddcf] via-[#faf3eb] to-[#ecddcf]" />
                     )}
                     {(idx <= maxUnlocked || idx === activeIndex) && (
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        draggable={false}
-                        loading={isFront ? 'eager' : 'lazy'}
-                        decoding="async"
-                        fetchPriority={isFront ? 'high' : 'low'}
-                        onLoad={() => handlePhotoLoaded(photo.id, idx)}
-                        className={`w-full h-full object-cover ${photo.objectPosition} pointer-events-none select-none transition-opacity duration-500 ${
-                          loadedMap[photo.id] ? 'opacity-100' : 'opacity-0'
-                        }`}
-                      />
+                      <picture className="block w-full h-full">
+                        <source type="image/webp" srcSet={photo.webp} />
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          draggable={false}
+                          loading={isFront ? 'eager' : 'lazy'}
+                          decoding="async"
+                          fetchPriority={isFront ? 'high' : 'low'}
+                          onLoad={() => handlePhotoLoaded(photo.id, idx)}
+                          className={`w-full h-full object-cover ${photo.objectPosition} pointer-events-none select-none transition-opacity duration-500 ${
+                            loadedMap[photo.id] ? 'opacity-100' : 'opacity-0'
+                          }`}
+                        />
+                      </picture>
                     )}
                   </div>
                 </motion.div>

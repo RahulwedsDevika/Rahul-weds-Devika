@@ -116,13 +116,16 @@ export const CelebrationVenues: React.FC = () => {
         >
           {/* Sunset Floral Mandap Header Image */}
           <div className="relative h-[220px] sm:h-[290px] w-full overflow-hidden">
-            <img
-              src="/assets/extracted/venue_mandap.jpg"
-              alt="Decorated floral wedding mandap against a golden sunset sky"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover object-center"
-            />
+            <picture className="block w-full h-full">
+              <source type="image/webp" srcSet="/assets/optimized/venue_mandap.webp" />
+              <img
+                src="/assets/extracted/venue_mandap.jpg"
+                alt="Decorated floral wedding mandap against a golden sunset sky"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-center"
+              />
+            </picture>
             <div
               className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent pointer-events-none"
               aria-hidden="true"

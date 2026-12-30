@@ -117,7 +117,7 @@ export const MeetTheCouple: React.FC = () => {
               transition={{ type: 'spring', stiffness: 220, damping: 22 }}
               className="relative w-[268px] sm:w-[308px] lg:w-[330px] aspect-square mb-5"
             >
-              {/* Untouched full-resolution original photo — zero compression, deferred until near viewport */}
+              {/* Retina-optimized solo portrait (WebP + progressive JPEG fallback, original untouched) */}
               <div
                 className="absolute rounded-full overflow-hidden -translate-x-1/2 -translate-y-1/2 bg-gradient-to-br from-[#f1e4d6] via-[#ead8c6] to-[#e4cfbc]"
                 style={{ left: '47.37%', top: '47.63%', width: '61%', height: '61%' }}
@@ -126,18 +126,20 @@ export const MeetTheCouple: React.FC = () => {
                   <div className="absolute inset-0 animate-pulse bg-gradient-to-tr from-[#ead8c6] via-[#f7eee4] to-[#ead8c6]" />
                 )}
                 {isNear && (
-                  <img
-                    src="/assets/aistudio/_BO25473__1__4f210fc8.JPG"
-                    alt={`Portrait of the groom ${COUPLE_DATA.groomName}`}
-                    draggable={false}
-                    loading="lazy"
-                    decoding="async"
-                    onLoad={() => setGroomLoaded(true)}
-                    className={`absolute max-w-none h-auto pointer-events-none select-none transition-opacity duration-500 ${
-                      groomLoaded ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    style={{ width: '136.16%', left: '-18.06%', top: '-32.64%' }}
-                  />
+                  <picture className="block w-full h-full">
+                    <source type="image/webp" srcSet="/assets/optimized/groom_portrait.webp" />
+                    <img
+                      src="/assets/optimized/groom_portrait.jpg"
+                      alt={`Portrait of the groom ${COUPLE_DATA.groomName}`}
+                      draggable={false}
+                      loading="lazy"
+                      decoding="async"
+                      onLoad={() => setGroomLoaded(true)}
+                      className={`w-full h-full object-cover pointer-events-none select-none transition-opacity duration-500 ${
+                        groomLoaded ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </picture>
                 )}
               </div>
               <img
@@ -194,7 +196,7 @@ export const MeetTheCouple: React.FC = () => {
               transition={{ type: 'spring', stiffness: 220, damping: 22 }}
               className="relative w-[268px] sm:w-[308px] lg:w-[330px] aspect-square mb-5"
             >
-              {/* Untouched full-resolution original photo — zero compression, deferred until near viewport */}
+              {/* Retina-optimized solo portrait (WebP + progressive JPEG fallback, original untouched) */}
               <div
                 className="absolute rounded-full overflow-hidden -translate-x-1/2 -translate-y-1/2 bg-gradient-to-br from-[#f1e4d6] via-[#ead8c6] to-[#e4cfbc]"
                 style={{ left: '47.37%', top: '47.63%', width: '61%', height: '61%' }}
@@ -203,18 +205,20 @@ export const MeetTheCouple: React.FC = () => {
                   <div className="absolute inset-0 animate-pulse bg-gradient-to-tr from-[#ead8c6] via-[#f7eee4] to-[#ead8c6]" />
                 )}
                 {isNear && (
-                  <img
-                    src="/assets/aistudio/_BO25645__1__f05a59c5.JPG"
-                    alt={`Portrait of the bride ${COUPLE_DATA.brideName}`}
-                    draggable={false}
-                    loading="lazy"
-                    decoding="async"
-                    onLoad={() => setBrideLoaded(true)}
-                    className={`absolute max-w-none h-auto pointer-events-none select-none transition-opacity duration-500 ${
-                      brideLoaded ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    style={{ width: '105.03%', left: '-1.49%', top: '-12.28%' }}
-                  />
+                  <picture className="block w-full h-full">
+                    <source type="image/webp" srcSet="/assets/optimized/bride_portrait.webp" />
+                    <img
+                      src="/assets/optimized/bride_portrait.jpg"
+                      alt={`Portrait of the bride ${COUPLE_DATA.brideName}`}
+                      draggable={false}
+                      loading="lazy"
+                      decoding="async"
+                      onLoad={() => setBrideLoaded(true)}
+                      className={`w-full h-full object-cover pointer-events-none select-none transition-opacity duration-500 ${
+                        brideLoaded ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </picture>
                 )}
               </div>
               <img

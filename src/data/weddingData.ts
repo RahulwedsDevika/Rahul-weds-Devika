@@ -50,7 +50,8 @@ export const MEMORY_PHOTOS = [
   {
     id: 'memory-1',
     index: '01 / 03',
-    src: '/assets/aistudio/_BO25356_5992d7c7.JPG',
+    webp: '/assets/optimized/memory_01.webp',
+    src: '/assets/optimized/memory_01.jpg',
     alt: 'Mahavir (Rahul) and Devika beneath a royal palace archway',
     tilt: -2.2,
     objectPosition: 'object-[50%_62%]',
@@ -58,7 +59,8 @@ export const MEMORY_PHOTOS = [
   {
     id: 'memory-2',
     index: '02 / 03',
-    src: '/assets/aistudio/_BO25550_837fe7c6.JPG',
+    webp: '/assets/optimized/memory_02.webp',
+    src: '/assets/optimized/memory_02.jpg',
     alt: 'Mahavir (Rahul) and Devika standing before a carved wooden heritage gate',
     tilt: 2.1,
     objectPosition: 'object-[50%_78%]',
@@ -66,7 +68,8 @@ export const MEMORY_PHOTOS = [
   {
     id: 'memory-3',
     index: '03 / 03',
-    src: '/assets/aistudio/DSCF4803__1__f36d6031.JPG',
+    webp: '/assets/optimized/memory_03.webp',
+    src: '/assets/optimized/memory_03.jpg',
     alt: 'Mahavir (Rahul) and Devika inside an ornate emerald Rajasthani palace chamber',
     tilt: -1.8,
     objectPosition: 'object-[50%_72%]',

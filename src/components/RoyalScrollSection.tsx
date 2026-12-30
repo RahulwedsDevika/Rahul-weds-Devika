@@ -43,16 +43,19 @@ export const RoyalScrollSection: React.FC = () => {
       >
         {/* Scroll Parchment smoothly unrolled downward */}
         <motion.div
-          style={{ clipPath }}
+          style={{ clipPath, WebkitClipPath: clipPath }}
           className="absolute inset-0 shadow-[0_24px_56px_rgba(105,46,28,0.18)] rounded-[8px] gpu-layer"
         >
-          <img
-            src="/assets/extracted/royal_scroll_ref.jpg"
-            alt={`Royal wedding invitation scroll for ${COUPLE_DATA.groomName} and ${COUPLE_DATA.brideName}, son of ${COUPLE_DATA.groomParents}, daughter of ${COUPLE_DATA.brideParents}`}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover block select-none"
-          />
+          <picture className="block w-full h-full">
+            <source type="image/webp" srcSet="/assets/optimized/royal_scroll_ref.webp" />
+            <img
+              src="/assets/extracted/royal_scroll_ref.jpg"
+              alt={`Royal wedding invitation scroll for ${COUPLE_DATA.groomName} and ${COUPLE_DATA.brideName}, son of ${COUPLE_DATA.groomParents}, daughter of ${COUPLE_DATA.brideParents}`}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover block select-none"
+            />
+          </picture>
         </motion.div>
 
         {/* Top carved golden wooden roller (anchored at top) */}

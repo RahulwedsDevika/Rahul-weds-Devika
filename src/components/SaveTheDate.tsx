@@ -55,7 +55,11 @@ export const SaveTheDate: React.FC = () => {
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (revealed) return;
     dragStartY.current = e.clientY;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore on older mobile browsers that reject capture on touch
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -136,7 +140,7 @@ export const SaveTheDate: React.FC = () => {
             </p>
 
             {/* 4 Live Countdown Gold Rings */}
-            <div className="flex items-center justify-center gap-3 sm:gap-4">
+            <div className="flex items-center justify-center gap-2 min-[380px]:gap-3 sm:gap-4">
               {units.map((u, idx) => (
                 <motion.div
                   key={u.label}
@@ -151,12 +155,12 @@ export const SaveTheDate: React.FC = () => {
                     delay: revealed ? 0.32 + idx * 0.08 : 0,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] rounded-full border border-[#e2c289]/75 bg-[#5f0f1f]/35 flex flex-col items-center justify-center"
+                  className="w-[56px] h-[56px] min-[380px]:w-[62px] min-[380px]:h-[62px] sm:w-[70px] sm:h-[70px] rounded-full border border-[#e2c289]/75 bg-[#5f0f1f]/35 flex flex-col items-center justify-center"
                 >
-                  <span className="font-serif-luxury text-xl sm:text-2xl font-semibold text-white leading-none tabular-nums">
+                  <span className="font-serif-luxury text-lg min-[380px]:text-xl sm:text-2xl font-semibold text-white leading-none tabular-nums">
                     {u.value}
                   </span>
-                  <span className="text-[9px] tracking-[0.14em] text-[#f2d6a6] mt-1 font-medium">
+                  <span className="text-[8px] min-[380px]:text-[9px] tracking-[0.12em] sm:tracking-[0.14em] text-[#f2d6a6] mt-1 font-medium">
                     {u.label}
                   </span>
                 </motion.div>

@@ -62,17 +62,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready }) => {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative w-full min-h-[100dvh] flex flex-col items-center justify-between overflow-hidden bg-[#f8e6d4]"
+      className="relative w-full min-h-screen-safe flex flex-col items-center justify-between overflow-hidden bg-[#f8e6d4]"
     >
       {/* Sunset lakeside mountain mandap scene with smooth parallax */}
-      <motion.img
-        src="/assets/extracted/hero_bg.jpg"
-        alt="Sunset lakeside mountain mandap with Mahavir (Rahul) and Devika"
-        decoding="async"
-        fetchPriority="high"
+      <motion.div
         style={{ y: bgY, scale: bgScale }}
-        className="absolute inset-0 w-full h-full object-cover object-[center_72%] gpu-layer"
-      />
+        className="absolute inset-0 w-full h-full gpu-layer"
+      >
+        <picture className="block w-full h-full">
+          <source type="image/webp" srcSet="/assets/optimized/hero_bg.webp" />
+          <img
+            src="/assets/extracted/hero_bg.jpg"
+            alt="Sunset lakeside mountain mandap with Mahavir (Rahul) and Devika"
+            decoding="async"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-[center_72%]"
+          />
+        </picture>
+      </motion.div>
 
       {/* Warm atmospheric sky glow for high-contrast couple typography */}
       <div

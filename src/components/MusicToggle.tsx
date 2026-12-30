@@ -317,7 +317,11 @@ export const MusicToggle = forwardRef<MusicToggleHandle>(function MusicToggle(_,
               ? 'Mute — Ishq Hai'
               : 'Play — Ishq Hai'
         }
-        className={`fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-white/95 backdrop-blur-sm border border-[#c9a165]/40 shadow-[0_6px_22px_rgba(94,42,49,0.18)] flex items-center justify-center text-[#6e1626] transition-all duration-200 hover:scale-105 hover:bg-[#fffaf4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c1d31] cursor-pointer ${
+        style={{
+          bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))',
+          right: 'calc(1.25rem + env(safe-area-inset-right, 0px))',
+        }}
+        className={`fixed z-40 w-12 h-12 rounded-full bg-white/95 backdrop-blur-sm border border-[#c9a165]/40 shadow-[0_6px_22px_rgba(94,42,49,0.18)] flex items-center justify-center text-[#6e1626] transition-all duration-200 hover:scale-105 hover:bg-[#fffaf4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c1d31] cursor-pointer ${
           playing ? 'ring-2 ring-[#c9a165]/45' : ''
         }`}
       >
