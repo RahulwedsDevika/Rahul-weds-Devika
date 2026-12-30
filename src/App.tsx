@@ -56,7 +56,7 @@ export default function App() {
       {/* Main luxury wedding invitation experience */}
       <main
         className={`transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          envelopeOpened ? 'opacity-100' : 'opacity-0 h-screen overflow-hidden'
+          envelopeOpened ? 'opacity-100' : 'opacity-0 pointer-events-none h-screen-safe overflow-hidden'
         }`}
       >
         <HeroSection ready={envelopeOpened} />

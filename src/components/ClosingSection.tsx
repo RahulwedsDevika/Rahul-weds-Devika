@@ -68,8 +68,6 @@ export const ClosingSection: React.FC = () => {
           <img
             src="/assets/extracted/wax_seal_rd.png"
             alt={`Crimson wax seal monogram ${COUPLE_DATA.monogram}`}
-            loading="lazy"
-            decoding="async"
             className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(92,16,28,0.28)]"
           />
         </motion.div>

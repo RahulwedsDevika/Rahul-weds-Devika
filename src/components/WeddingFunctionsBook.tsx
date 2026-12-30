@@ -47,8 +47,6 @@ const EventLeftPage: React.FC<{
         <img
           src={event.image}
           alt={`${event.title} celebration illustration`}
-          loading="lazy"
-          decoding="async"
           className="w-full h-full object-cover rounded-[12px]"
         />
       </div>
@@ -232,16 +230,11 @@ export const WeddingFunctionsBook: React.FC = () => {
               className="group relative w-[400px] h-[534px] rounded-r-[18px] rounded-l-[8px] overflow-hidden shadow-[0_28px_62px_rgba(74,16,28,0.34),0_8px_18px_rgba(74,16,28,0.18)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c1d31] gpu-layer"
               aria-label="Open Wedding Functions book to view all 6 events"
             >
-              <picture className="block w-full h-full">
-                <source type="image/webp" srcSet="/assets/optimized/book_cover.webp" />
-                <img
-                  src="/assets/extracted/book_cover.jpg"
-                  alt="Wedding Functions hardbound crimson cover showing Path muhurat, Vinayak Puja, Haldi, Preetibhoj, Bandoli, and Wedding"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-              </picture>
+              <img
+                src="/assets/optimized/book_cover.jpg"
+                alt="Wedding Functions hardbound crimson cover showing Path muhurat, Vinayak Puja, Haldi, Preetibhoj, Bandoli, and Wedding"
+                className="w-full h-full object-cover block"
+              />
               <div
                 className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#f6df9d]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 aria-hidden="true"
@@ -315,14 +308,11 @@ export const WeddingFunctionsBook: React.FC = () => {
                   >
                     {/* Front: Crimson Hardcover */}
                     <div className="absolute inset-0 backface-hidden rounded-r-[14px] overflow-hidden shadow-[0_18px_40px_rgba(74,16,28,0.34)]">
-                      <picture className="block w-full h-full">
-                        <source type="image/webp" srcSet="/assets/optimized/book_cover.webp" />
-                        <img
-                          src="/assets/extracted/book_cover.jpg"
-                          alt=""
-                          className="w-full h-full object-cover"
-                        />
-                      </picture>
+                      <img
+                        src="/assets/optimized/book_cover.jpg"
+                        alt=""
+                        className="w-full h-full object-cover block"
+                      />
                     </div>
                     {/* Back: Event 01 Left Page */}
                     <div
@@ -347,14 +337,11 @@ export const WeddingFunctionsBook: React.FC = () => {
                     className="absolute inset-y-0 left-1/2 w-1/2 origin-left preserve-3d z-40 pointer-events-none gpu-layer"
                   >
                     <div className="absolute inset-0 backface-hidden rounded-r-[14px] overflow-hidden shadow-[0_18px_40px_rgba(74,16,28,0.34)]">
-                      <picture className="block w-full h-full">
-                        <source type="image/webp" srcSet="/assets/optimized/book_cover.webp" />
-                        <img
-                          src="/assets/extracted/book_cover.jpg"
-                          alt=""
-                          className="w-full h-full object-cover"
-                        />
-                      </picture>
+                      <img
+                        src="/assets/optimized/book_cover.jpg"
+                        alt=""
+                        className="w-full h-full object-cover block"
+                      />
                     </div>
                     <div
                       className="absolute inset-0 backface-hidden rounded-l-[10px] overflow-hidden"
@@ -462,16 +449,11 @@ export const WeddingFunctionsBook: React.FC = () => {
               className="w-full max-w-[350px] rounded-r-[18px] rounded-l-[8px] overflow-hidden shadow-[0_24px_50px_rgba(74,16,28,0.34)] cursor-pointer"
               aria-label="Open Wedding Functions book"
             >
-              <picture className="block w-full">
-                <source type="image/webp" srcSet="/assets/optimized/book_cover.webp" />
-                <img
-                  src="/assets/extracted/book_cover.jpg"
-                  alt="Wedding Functions hardbound cover"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto block"
-                />
-              </picture>
+              <img
+                src="/assets/optimized/book_cover.jpg"
+                alt="Wedding Functions hardbound cover"
+                className="w-full h-auto block"
+              />
             </button>
           ) : (
             <motion.div
