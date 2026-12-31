@@ -59,17 +59,93 @@ export const ClosingSection: React.FC = () => {
 
         <span className="h-px w-40 bg-gradient-to-r from-transparent via-[#d6b272] to-transparent mb-8" />
 
-        {/* Crimson R & D Wax Seal Monogram */}
+        {/* Royal Gold & Burgundy RD Monogram Logo */}
         <motion.div
-          whileHover={{ scale: 1.06, rotate: 2 }}
+          whileHover={{ scale: 1.05 }}
           transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-          className="w-[106px] h-[106px] sm:w-[120px] sm:h-[120px] mb-5"
+          className="w-[126px] h-[126px] sm:w-[142px] sm:h-[142px] mb-5 select-none"
+          role="img"
+          aria-label="Royal RD monogram logo"
         >
-          <img
-            src="/assets/optimized/wax_seal_rd.png"
-            alt={`Crimson wax seal monogram ${COUPLE_DATA.monogram}`}
-            className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(92,16,28,0.28)]"
-          />
+          <svg
+            viewBox="0 0 180 180"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-full drop-shadow-[0_10px_22px_rgba(124,35,48,0.14)]"
+          >
+            <defs>
+              <linearGradient id="rdGoldGrad" x1="24" y1="18" x2="156" y2="162" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#d8b263" />
+                <stop offset="48%" stopColor="#b07d24" />
+                <stop offset="100%" stopColor="#d9b772" />
+              </linearGradient>
+              <linearGradient id="rdBurgundyGrad" x1="48" y1="48" x2="132" y2="134" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#942336" />
+                <stop offset="55%" stopColor="#771828" />
+                <stop offset="100%" stopColor="#5c101e" />
+              </linearGradient>
+            </defs>
+
+            {/* Outer delicate scalloped antique-gold crest ring */}
+            <circle cx="90" cy="90" r="78" stroke="url(#rdGoldGrad)" strokeWidth="1.2" strokeOpacity="0.85" />
+            <circle cx="90" cy="90" r="71" stroke="url(#rdGoldGrad)" strokeWidth="0.9" strokeDasharray="2.5 3.5" strokeOpacity="0.7" />
+            <circle cx="90" cy="90" r="64" stroke="#8c1d31" strokeWidth="1" strokeOpacity="0.3" />
+
+            {/* Soft warm ivory backing so damask pattern stays quiet behind letters */}
+            <circle cx="90" cy="90" r="62.5" fill="#fdf6ee" fillOpacity="0.82" />
+
+            {/* Minimal top lotus crown */}
+            <g transform="translate(90 28)">
+              <path d="M0 -8 C3 -3 3.5 2 0 5 C-3.5 2 -3 -3 0 -8 Z" fill="url(#rdGoldGrad)" />
+              <path d="M-2 3 C-7 1 -9 -2 -10 -4 C-6 -4 -3 -1 -1 3 Z" fill="url(#rdGoldGrad)" fillOpacity="0.88" />
+              <path d="M2 3 C7 1 9 -2 10 -4 C6 -4 3 -1 1 3 Z" fill="url(#rdGoldGrad)" fillOpacity="0.88" />
+            </g>
+
+            {/* Delicate side diamond points */}
+            <path d="M12 90 L16 86 L20 90 L16 94 Z" fill="url(#rdGoldGrad)" />
+            <path d="M160 90 L164 86 L168 90 L164 94 Z" fill="url(#rdGoldGrad)" />
+
+            {/* Subtle bottom ornamental flourish */}
+            <g transform="translate(90 144)">
+              <path d="M-24 0 C-14 -4 -8 4 0 0 C8 4 14 -4 24 0" stroke="url(#rdGoldGrad)" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+              <circle cx="0" cy="7" r="2.2" fill="url(#rdGoldGrad)" />
+            </g>
+
+            {/* Prominent intertwined royal serif RD monogram */}
+            <text
+              x="71"
+              y="108"
+              textAnchor="middle"
+              fill="url(#rdBurgundyGrad)"
+              fontFamily="'Cormorant Garamond', Georgia, serif"
+              fontSize="66"
+              fontWeight="600"
+              style={{ letterSpacing: '-0.02em' }}
+            >
+              R
+            </text>
+            <text
+              x="111"
+              y="112"
+              textAnchor="middle"
+              fill="url(#rdBurgundyGrad)"
+              fontFamily="'Cormorant Garamond', Georgia, serif"
+              fontSize="66"
+              fontWeight="600"
+              style={{ letterSpacing: '-0.02em' }}
+            >
+              D
+            </text>
+
+            {/* Subtle gold diagonal hairline accent linking R & D */}
+            <path
+              d="M84 62 Q92 90 98 118"
+              stroke="url(#rdGoldGrad)"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              strokeOpacity="0.72"
+            />
+          </svg>
         </motion.div>
 
         <h2 className="font-serif-luxury text-3xl sm:text-4xl text-[#822633] font-normal tracking-[0.02em] mb-4">
