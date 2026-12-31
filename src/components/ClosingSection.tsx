@@ -66,7 +66,7 @@ export const ClosingSection: React.FC = () => {
           className="w-[106px] h-[106px] sm:w-[120px] sm:h-[120px] mb-5"
         >
           <img
-            src="/assets/extracted/wax_seal_rd.png"
+            src="/assets/optimized/wax_seal_rd.png"
             alt={`Crimson wax seal monogram ${COUPLE_DATA.monogram}`}
             className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(92,16,28,0.28)]"
           />

@@ -23,7 +23,7 @@ export const MeetTheCouple: React.FC = () => {
         >
           <div style={{ transformOrigin: 'top center', animation: 'lanternSway 5.6s ease-in-out infinite' }}>
             <img
-              src="/assets/extracted/floral_tl.jpg"
+              src="/assets/optimized/floral_tl.jpg"
               alt=""
               className="w-full h-auto mix-blend-multiply"
             />
@@ -40,7 +40,7 @@ export const MeetTheCouple: React.FC = () => {
         >
           <div style={{ transformOrigin: 'top center', animation: 'lanternSway 6.2s ease-in-out 0.8s infinite' }}>
             <img
-              src="/assets/extracted/floral_tr.jpg"
+              src="/assets/optimized/floral_tr.jpg"
               alt=""
               className="w-full h-auto mix-blend-multiply"
             />
@@ -48,7 +48,7 @@ export const MeetTheCouple: React.FC = () => {
         </motion.div>
 
         <motion.img
-          src="/assets/extracted/floral_bl.jpg"
+          src="/assets/optimized/floral_bl.jpg"
           alt=""
           aria-hidden="true"
           initial={{ opacity: 0, x: -18, y: 18 }}
@@ -58,7 +58,7 @@ export const MeetTheCouple: React.FC = () => {
           className="hidden md:block absolute bottom-0 left-0 w-36 lg:w-44 pointer-events-none select-none mix-blend-multiply"
         />
         <motion.img
-          src="/assets/extracted/floral_br.jpg"
+          src="/assets/optimized/floral_br.jpg"
           alt=""
           aria-hidden="true"
           initial={{ opacity: 0, x: 18, y: 18 }}
@@ -116,7 +116,7 @@ export const MeetTheCouple: React.FC = () => {
                 />
               </div>
               <img
-                src="/assets/extracted/medallion_frame.png"
+                src="/assets/optimized/medallion_frame.png"
                 alt=""
                 aria-hidden="true"
                 draggable={false}
@@ -180,7 +180,7 @@ export const MeetTheCouple: React.FC = () => {
                 />
               </div>
               <img
-                src="/assets/extracted/medallion_frame.png"
+                src="/assets/optimized/medallion_frame.png"
                 alt=""
                 aria-hidden="true"
                 draggable={false}

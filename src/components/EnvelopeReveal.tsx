@@ -214,7 +214,7 @@ export const EnvelopeReveal: React.FC<EnvelopeRevealProps> = ({ onOpen, onSealTa
               className="w-full h-full rounded-full pointer-events-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c49243] focus-visible:ring-offset-2 focus-visible:ring-offset-[#efe6d8] disabled:cursor-default disabled:pointer-events-none gpu-layer"
             >
               <img
-                src="/assets/extracted/ganesh_seal_clean.png"
+                src="/assets/optimized/ganesh_seal_clean.png"
                 alt="Burgundy wax seal embossed with Lord Ganesha"
                 draggable={false}
                 className="w-full h-full object-contain pointer-events-none select-none"

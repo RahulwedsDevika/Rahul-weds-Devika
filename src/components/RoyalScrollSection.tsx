@@ -55,7 +55,7 @@ export const RoyalScrollSection: React.FC = () => {
 
         {/* Top carved golden wooden roller (anchored at top) */}
         <img
-          src="/assets/extracted/scroll_roller_top.jpg"
+          src="/assets/optimized/scroll_roller_top.jpg"
           alt=""
           aria-hidden="true"
           className="absolute top-0 left-0 right-0 z-30 w-full h-auto block select-none pointer-events-none drop-shadow-[0_6px_12px_rgba(92,42,16,0.22)]"
@@ -72,7 +72,7 @@ export const RoyalScrollSection: React.FC = () => {
             className="absolute inset-x-4 -top-5 h-6 bg-gradient-to-t from-[#3a1608]/45 to-transparent"
           />
           <img
-            src="/assets/extracted/scroll_roller_bottom.jpg"
+            src="/assets/optimized/scroll_roller_bottom.jpg"
             alt=""
             className="w-full h-auto block drop-shadow-[0_10px_20px_rgba(74,30,12,0.28)]"
           />
