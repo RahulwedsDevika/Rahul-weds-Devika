@@ -115,7 +115,7 @@ export const PhotoMemories: React.FC = () => {
           <p className="font-script-gold text-2xl sm:text-3xl text-[#b6822a] mb-1">
             Captured Moments
           </p>
-          <h2 className="font-serif-luxury text-4xl sm:text-5xl text-[#7c2330] font-normal tracking-[0.01em] mb-3">
+          <h2 className="font-serif-luxury text-4xl sm:text-5xl text-burgundy-lock font-normal tracking-[0.01em] mb-3 px-1">
             Photo Memories
           </h2>
           <GoldDivider className="mb-4" color="#a53d4b" />
@@ -190,7 +190,7 @@ export const PhotoMemories: React.FC = () => {
                     damping: 24,
                     mass: 0.9,
                   }}
-                  className={`absolute inset-0 bg-white p-2.5 sm:p-3 rounded-[18px] shadow-[0_22px_50px_rgba(94,42,49,0.22)] ${
+                  className={`absolute inset-0 bg-white-card p-2.5 sm:p-3 rounded-[18px] shadow-[0_22px_50px_rgba(94,42,49,0.22)] ${
                     isFront && dragX === 0 ? '' : 'gpu-layer'
                   }`}
                   style={{ zIndex, pointerEvents: isFront ? 'auto' : 'none' }}
@@ -214,7 +214,7 @@ export const PhotoMemories: React.FC = () => {
               type="button"
               onClick={prevPhoto}
               aria-label="Previous couple photo"
-              className="w-9 h-9 rounded-full bg-white/90 border border-[#c99b49]/35 shadow-sm flex items-center justify-center text-[#7c2330] hover:bg-[#fff6eb] active:scale-95 transition-all cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white-card border border-[#c99b49]/35 shadow-sm flex items-center justify-center text-[#7c2330] hover:bg-[#fff6eb] active:scale-95 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -227,7 +227,7 @@ export const PhotoMemories: React.FC = () => {
               type="button"
               onClick={nextPhoto}
               aria-label="Next couple photo"
-              className="w-9 h-9 rounded-full bg-white/90 border border-[#c99b49]/35 shadow-sm flex items-center justify-center text-[#7c2330] hover:bg-[#fff6eb] active:scale-95 transition-all cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white-card border border-[#c99b49]/35 shadow-sm flex items-center justify-center text-[#7c2330] hover:bg-[#fff6eb] active:scale-95 transition-all cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

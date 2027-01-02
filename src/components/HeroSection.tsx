@@ -173,7 +173,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready }) => {
             initial={{ opacity: 0, y: 22 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 1.05, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-[clamp(2.5rem,5.8vw,4.4rem)] font-medium"
+            className="block text-[clamp(2.5rem,5.8vw,4.4rem)] font-medium text-burgundy-lock px-1"
           >
             {COUPLE_DATA.groomName}
           </motion.span>
@@ -189,7 +189,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready }) => {
             initial={{ opacity: 0, y: 22 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 1.05, delay: 0.82, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-[clamp(2.5rem,5.8vw,4.4rem)] font-medium"
+            className="block text-[clamp(2.5rem,5.8vw,4.4rem)] font-medium text-burgundy-lock px-1"
           >
             {COUPLE_DATA.brideName}
           </motion.span>
@@ -204,7 +204,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready }) => {
           initial={{ opacity: 0, y: 10 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.9, delay: 1.15, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-3 flex flex-col items-center gap-0.5 text-[#5c2c24] hover:text-[#8b2235] transition-colors cursor-pointer bg-[#fff7ed]/60 backdrop-blur-[2px] px-3.5 py-1 rounded-full"
+          className="mb-3 flex flex-col items-center gap-0.5 text-[#5c2c24] hover:text-[#8b2235] transition-colors cursor-pointer bg-ivory-pill backdrop-blur-[2px] px-3.5 py-1 rounded-full"
           style={{ animation: 'subtleBounce 2.2s ease-in-out infinite' }}
         >
           <span className="text-[10px] font-semibold tracking-[0.24em]">SCROLL</span>

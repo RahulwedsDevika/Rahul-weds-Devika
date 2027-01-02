@@ -148,7 +148,7 @@ export const ClosingSection: React.FC = () => {
           </svg>
         </motion.div>
 
-        <h2 className="font-serif-luxury text-3xl sm:text-4xl text-[#822633] font-normal tracking-[0.02em] mb-4">
+        <h2 className="font-serif-luxury text-3xl sm:text-4xl text-burgundy-lock font-normal tracking-[0.02em] mb-4 px-1">
           {COUPLE_DATA.shortPair}
         </h2>
 

@@ -79,7 +79,7 @@ export const MeetTheCouple: React.FC = () => {
           <p className="font-script-gold text-2xl sm:text-3xl text-[#b6822a] mb-1">
             Getting to Know Us
           </p>
-          <h2 className="font-serif-luxury text-4xl sm:text-5xl text-[#7c2330] font-normal tracking-[0.01em] mb-3">
+          <h2 className="font-serif-luxury text-4xl sm:text-5xl text-burgundy-lock font-normal tracking-[0.01em] mb-3 px-1">
             Meet The Couple
           </h2>
           <GoldDivider className="mb-4" color="#c99c52" />
@@ -127,7 +127,7 @@ export const MeetTheCouple: React.FC = () => {
             <p className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] text-[#b4832c] mb-2">
               THE GROOM
             </p>
-            <h3 className="font-serif-luxury text-3xl sm:text-4xl text-[#82202e] font-medium mb-3">
+            <h3 className="font-serif-luxury text-3xl sm:text-4xl text-burgundy-lock font-medium mb-3 px-1">
               {COUPLE_DATA.groomName}
             </h3>
             <p className="text-xs sm:text-sm text-[#6b4847] leading-relaxed max-w-xs">
@@ -191,7 +191,7 @@ export const MeetTheCouple: React.FC = () => {
             <p className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] text-[#b4832c] mb-2">
               THE BRIDE
             </p>
-            <h3 className="font-serif-luxury text-3xl sm:text-4xl text-[#82202e] font-medium mb-3">
+            <h3 className="font-serif-luxury text-3xl sm:text-4xl text-burgundy-lock font-medium mb-3 px-1">
               {COUPLE_DATA.brideName}
             </h3>
             <p className="text-xs sm:text-sm text-[#6b4847] leading-relaxed max-w-xs">

@@ -487,7 +487,7 @@ export const WeddingFunctionsBook: React.FC = () => {
             onClick={handlePrev}
             disabled={pageIndex === -1 || !!flipJob}
             aria-label="Previous wedding event"
-            className={`w-10 h-10 rounded-full border border-[#c99b49]/40 bg-white/95 shadow-sm flex items-center justify-center text-[#7c2330] transition-all ${
+            className={`w-10 h-10 rounded-full border border-[#c99b49]/40 bg-white-card shadow-sm flex items-center justify-center text-[#7c2330] transition-all ${
               pageIndex === -1 || !!flipJob
                 ? 'opacity-40 cursor-not-allowed'
                 : 'hover:bg-[#fff6eb] hover:scale-105 active:scale-95 cursor-pointer'
@@ -507,7 +507,7 @@ export const WeddingFunctionsBook: React.FC = () => {
             onClick={handleNext}
             disabled={!!flipJob}
             aria-label={pageIndex === -1 ? 'Open wedding functions book' : 'Next wedding event'}
-            className="w-10 h-10 rounded-full border border-[#c99b49]/40 bg-white/95 shadow-sm flex items-center justify-center text-[#7c2330] hover:bg-[#fff6eb] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            className="w-10 h-10 rounded-full border border-[#c99b49]/40 bg-white-card shadow-sm flex items-center justify-center text-[#7c2330] hover:bg-[#fff6eb] hover:scale-105 active:scale-95 transition-all cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

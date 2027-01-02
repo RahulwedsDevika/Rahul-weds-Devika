@@ -1,12 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="light" data-theme="light" style="color-scheme: only light; background-color: #fdf5f0; color: #5e2a31;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="supported-color-schemes" content="light" />
+    <meta name="darkreader-lock" />
+    <meta name="nightmode" content="disable" />
+    <meta name="wap-font-scale" content="no" />
     <meta name="theme-color" content="#fdf5f0" />
+    <meta name="theme-color" content="#fdf5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#fdf5f0" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="format-detection" content="telephone=no" />
+    <style>
+      :root, html, body {
+        color-scheme: light only !important;
+        color-scheme: only light !important;
+        forced-color-adjust: none !important;
+        background-color: #fdf5f0 !important;
+        background-image: linear-gradient(#fdf5f0, #fdf5f0);
+        color: #5e2a31 !important;
+      }
+    </style>
     <title>Mahavir (Rahul) &amp; Devika — Wedding Invitation</title>
     <meta
       name="description"
@@ -24,6 +41,7 @@
     <link rel="preconnect" href="https://www.youtube.com" crossorigin />
     <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
     <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
+    <link rel="preload" as="image" href="/assets/optimized/damask_tile.jpg" />
     <link rel="preload" as="image" href="/assets/optimized/envelope_blur_bg.jpg" />
     <link rel="preload" as="image" href="/assets/optimized/envelope_card_base.jpg" />
     <link rel="preload" as="image" href="/assets/optimized/ganesh_seal_clean.png" />
@@ -33,7 +51,11 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#fdf5f0] text-[#5e2a31] antialiased selection:bg-[#8c1d31]/20 selection:text-[#6e1626]">
+  <body
+    data-theme="light"
+    class="bg-[#fdf5f0] text-[#5e2a31] antialiased selection:bg-[#8c1d31]/20 selection:text-[#6e1626]"
+    style="color-scheme: only light; background-color: #fdf5f0; color: #5e2a31;"
+  >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
